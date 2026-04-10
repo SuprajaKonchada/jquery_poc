@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>To-Do Dashboard</h1>
+      <p id="date-label"></p>
+    </div>
+
+    <div class="status">
+      <div class="status-card">
+        <div class="task-count" id="total-tasks-count">0</div>
+        <div class="task-label">Total</div>
+      </div>
+      <div class="status-card done-card">
+        <div class="task-count" id="completed-tasks-count">0</div>
+        <div class="task-label">Done</div>
+      </div>
+      <div class="status-card pending-card">
+        <div class="task-count" id="pending-tasks-count">0</div>
+        <div class="task-label">Pending</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span>Progress</span>
+        <span id="percentage-label">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Add Task -->
+    <div class="add-box">
+      <input type="text" id="task-input" placeholder="What needs to be done?" maxlength="80" />
+      <select id="priority-selection">
+        <option value="high">High</option>
+        <option value="medium" selected>Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button id="add-btn">+ Add Task</button>
+
+      <div id="task-error">Please enter a task</div>
+    </div>
+
+    <div id="task-list">
+      <div class="empty-msg" id="empty-msg">No tasks yet — add one above!</div>
+    </div>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast"></div>
+
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

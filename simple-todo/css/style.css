@@ -1,0 +1,309 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+}
+
+.container {
+    width: 100%;
+    max-width: 560px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.header p {
+    font-size: 13px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.status {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.status-card {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.status-card .task-count {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.status-card .task-label {
+    font-size: 12px;
+    color: #999;
+    margin-top: 2px;
+}
+
+.status-card.done-card .task-count {
+    color: #1a9e75;
+}
+
+.status-card.pending-card .task-count {
+    color: #e07b00;
+}
+
+.progress-wrap {
+    margin-bottom: 24px;
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #e4e4e4;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #1a9e75;
+    border-radius: 10px;
+    /* CSS transition handles the animation from jQuery .css() calls */
+    transition: width 0.5s ease;
+}
+
+.add-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    flex-wrap: wrap;
+}
+
+.add-box input[type="text"] {
+    flex: 1;
+    min-width: 160px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #1a1a2e;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.add-box input[type="text"]:focus {
+    border-color: #5b4ee8;
+}
+
+.add-box select {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #1a1a2e;
+    background: #fafafa;
+    outline: none;
+    cursor: pointer;
+}
+
+.add-box button {
+    background: #5b4ee8;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+}
+
+.add-box button:hover {
+    background: #4a3dd0;
+}
+
+#task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#task-error {
+    width: 100%;
+    font-size: 12px;
+    color: #e24b4a;
+    display: none;
+    margin-top: 4px;
+}
+
+.empty-msg {
+    text-align: center;
+    padding: 40px;
+    color: #aaa;
+    font-size: 14px;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.task-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1.5px solid transparent;
+    transition: border-color 0.15s;
+}
+
+.task-card:hover {
+    border-color: #e0defc;
+}
+
+.done-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #c8c7e8;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.done-btn.is-done {
+    background: #1a9e75;
+    border-color: #1a9e75;
+}
+
+.done-btn.is-done::after {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 9px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.task-text {
+    flex: 1;
+    font-size: 14px;
+    color: #1a1a2e;
+    transition: color 0.2s;
+}
+
+.task-text.done {
+    color: #1a9e75;
+    text-decoration: none;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.badge-high {
+    background: #fce8e8;
+    color: #a32d2d;
+}
+
+.badge-medium {
+    background: #fef3dc;
+    color: #8a5500;
+}
+
+.badge-low {
+    background: #e4f5ee;
+    color: #1a7a58;
+}
+
+.del-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #ccc;
+    padding: 0 2px;
+    transition: color 0.15s;
+    display: none;
+}
+
+.task-card:hover .del-btn {
+    display: block;
+}
+
+.del-btn:hover {
+    color: #e24b4a;
+}
+
+#toast {
+    position: fixed;
+    top: 28px;
+    right: 28px;
+    color: #fff;
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    display: none;
+    /* jQuery .fadeIn()/.fadeOut() controls this */
+    z-index: 999;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.task-text.pending {
+    color: #e07b00;
+}
+
+.toast-success { 
+    background: #1a9e75; 
+}
+
+.toast-error {
+    background: #e24b4a;
+}
+
+.toast-warning {
+    background: #e07b00;
+}
